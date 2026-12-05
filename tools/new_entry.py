@@ -65,6 +65,10 @@ def merged(old, new):
     rows = [r for r in old.get("versions") or [row_of(old)] if r["commit"] != new["commit"]] + [row_of(new)]
     pin = check.most_compatible(rows)
     entry = dict(new, categories=old.get("categories") or new["categories"])
+    if pin["commit"] != new["commit"]:  # the name and description check.py compares are the pinned commit's
+        for key in ("name", "description", "provider"):
+            if key in old:
+                entry[key] = old[key]
     for key in check.PIN:
         entry[key] = pin[key]
     for key in ("path", "permissions", "requires"):

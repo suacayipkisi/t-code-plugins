@@ -123,9 +123,12 @@ class Versions(unittest.TestCase):
     def test_new_entry_merges(self):
         import new_entry
         old = entry(reviewed=True, categories=["linters"])
-        new = entry(commit=NEWER, version="2.0.0", api="tapi_1_1", permissions=["terminal"], categories=[])
+        new = entry(commit=NEWER, version="2.0.0", api="tapi_1_1", permissions=["terminal"], categories=[],
+                    name="Renamed", description="Something new")
         merged = new_entry.merged(old, new)
         self.assertEqual(merged["commit"], COMMIT)  # the pin stays on the tapi_1 commit
+        # ... and so do its name and description, which check.py compares with the pinned commit's
+        self.assertEqual((merged["name"], merged["description"]), (old["name"], old["description"]))
         self.assertTrue(merged["reviewed"])
         self.assertEqual(merged["permissions"], [])
         self.assertEqual(merged["categories"], ["linters"])
@@ -133,8 +136,9 @@ class Versions(unittest.TestCase):
         self.assertEqual(merged["versions"][1]["permissions"], ["terminal"])
         self.assertEqual(self.problems(merged, old, "someone"), "")
         # a newer tapi_1 commit after that becomes the pin, unreviewed
-        third = new_entry.merged(merged, entry(commit="e" * 40, version="2.1.0"))
+        third = new_entry.merged(merged, entry(commit="e" * 40, version="2.1.0", name="Third"))
         self.assertEqual((third["commit"], third["reviewed"]), ("e" * 40, False))
+        self.assertEqual(third["name"], "Third")  # the new commit is the pin: its name
         self.assertEqual(len(third["versions"]), 3)
         self.assertEqual(self.problems(third, merged, "someone"), "")
 
