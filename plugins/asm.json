@@ -1,0 +1,27 @@
+{
+  "id": "asm",
+  "name": "Assembly",
+  "provider": "t-code",
+  "description": "Assembly (GAS and NASM, x86 / ARM / RISC-V): highlighting, snippets, and asm-lsp for completion, hover on instructions and registers, Go to Definition and diagnostics.",
+  "version": "1.0.0",
+  "api": "tapi_1",
+  "repository": "https://github.com/suacayipkisi/t-code",
+  "commit": "9146ac76766cca78eed6ad716e61207ad103a9fb",
+  "path": "plugins/builtin/asm",
+  "tree-sha256": "ca2c3d4ebd62b9db9e0cba0175c73b6b980a7c7edcc1969cc6cc24305954676d",
+  "permissions": [],
+  "categories": [
+    "languages"
+  ],
+  "reviewed": false,
+  "requires": [
+    {
+      "program": "asm-lsp",
+      "for": "the language server (highlighting and snippets work without it)",
+      "optional": true,
+      "install": {
+        "any": "cargo install asm-lsp"
+      }
+    }
+  ]
+}
