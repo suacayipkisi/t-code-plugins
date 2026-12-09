@@ -1,0 +1,40 @@
+{
+  "id": "opencode",
+  "name": "OpenCode Agent",
+  "provider": "t-code",
+  "description": "Runs opencode, the open-source coding agent, in a panel on the right over the Agent Client Protocol: a conversation in Markdown, the mode (Build, Plan) and model picked from icons beside the box (OpenCode names them, so the list follows the providers you signed in to; its own free models need no sign-in), pictures and files attached (buttons, pasted or dropped), its plan, tool calls and diffs shown, permission questions as buttons, answers copied with one click; also the selection or file referenced in it. Sign in to other providers yourself, in a terminal (opencode auth login): t-code never sees your sign-in. Written in Rust, built once with cargo.",
+  "version": "0.1.0",
+  "api": "tapi_1_3",
+  "repository": "https://github.com/suacayipkisi/t-code",
+  "commit": "7633a0bbf759b4437555847528402ee9c84ce3d3",
+  "path": "plugins/builtin/opencode",
+  "tree-sha256": "9d38900393a5ee0f107ee2bc130b1a55963945ee1e888850862692962c39e9e2",
+  "permissions": [
+    "network",
+    "start"
+  ],
+  "categories": [
+    "ai",
+    "assistant"
+  ],
+  "reviewed": false,
+  "requires": [
+    {
+      "program": "cargo",
+      "for": "building the plugin once",
+      "install": {
+        "fedora": "sudo dnf install cargo",
+        "debian": "sudo apt install cargo",
+        "arch": "sudo pacman -S rust",
+        "opensuse": "sudo zypper install cargo"
+      }
+    },
+    {
+      "program": "opencode",
+      "for": "the chat: OpenCode's command line, installed by you",
+      "install": {
+        "any": "curl -fsSL https://opencode.ai/install | bash"
+      }
+    }
+  ]
+}

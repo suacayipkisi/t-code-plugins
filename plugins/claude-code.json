@@ -100,6 +100,37 @@
           }
         }
       ]
+    },
+    {
+      "commit": "7633a0bbf759b4437555847528402ee9c84ce3d3",
+      "tree-sha256": "f929de7c4e2562959435aec51f248fe1ba6d8c880783996b99c57c0326770a6f",
+      "version": "0.4.0",
+      "api": "tapi_1_3",
+      "path": "plugins/builtin/claude-code",
+      "permissions": [
+        "edit",
+        "network",
+        "start"
+      ],
+      "requires": [
+        {
+          "program": "cargo",
+          "for": "building the plugin once",
+          "install": {
+            "fedora": "sudo dnf install cargo",
+            "debian": "sudo apt install cargo",
+            "arch": "sudo pacman -S rust",
+            "opensuse": "sudo zypper install cargo"
+          }
+        },
+        {
+          "program": "claude",
+          "for": "the chat, review and rewrite: Claude Code, installed and signed in by you in a terminal with your own Claude account or Anthropic API key (run claude, then /login)",
+          "install": {
+            "any": "npm install -g @anthropic-ai/claude-code"
+          }
+        }
+      ]
     }
   ]
 }

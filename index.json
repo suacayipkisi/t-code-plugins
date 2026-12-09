@@ -2,6 +2,46 @@
   "format": 1,
   "plugins": [
     {
+      "id": "agy",
+      "name": "Agy Agent",
+      "provider": "t-code",
+      "description": "Runs agy, Google Antigravity's own command-line program, in a panel on the right over the Agent Client Protocol: a conversation in Markdown, the mode, model and thinking level picked from icons beside the box (agy names them, so the list follows your account: Gemini 4 Neon, Carbon, Hydrogen, Claude Opus 5.5, ...), pictures and files attached (buttons, pasted or dropped), its plan, tool calls and diffs shown, permission questions as buttons, answers copied with one click; also the selection or file referenced in it. Sign in to agy yourself first, in a terminal (run agy), with your own Google account or Gemini API key: t-code never sees your sign-in. Written in Rust, built once with cargo.",
+      "version": "0.1.0",
+      "api": "tapi_1_3",
+      "repository": "https://github.com/suacayipkisi/t-code",
+      "commit": "7633a0bbf759b4437555847528402ee9c84ce3d3",
+      "path": "plugins/builtin/agy",
+      "tree-sha256": "5003d1dd404b850a4f5d80a1fe919baf29f9c6517b0d909b004c69c1ead4e0a5",
+      "permissions": [
+        "network",
+        "start"
+      ],
+      "categories": [
+        "ai",
+        "assistant"
+      ],
+      "requires": [
+        {
+          "program": "cargo",
+          "for": "building the plugin once",
+          "install": {
+            "fedora": "sudo dnf install cargo",
+            "debian": "sudo apt install cargo",
+            "arch": "sudo pacman -S rust",
+            "opensuse": "sudo zypper install cargo"
+          }
+        },
+        {
+          "program": "agy",
+          "for": "the chat: Google Antigravity's command line, installed and signed in by you in a terminal (run agy)",
+          "install": {
+            "any": "see https://antigravity.google for the agy command line"
+          }
+        }
+      ],
+      "reviewed": false
+    },
+    {
       "id": "asm",
       "name": "Assembly",
       "provider": "t-code",
@@ -105,6 +145,37 @@
           "tree-sha256": "192c9436f8bb4f5df9b44e4daaf2a5605f6a88a74e3610e14ca49463ea9f7492",
           "version": "0.3.0",
           "api": "tapi_1_2",
+          "path": "plugins/builtin/claude-code",
+          "permissions": [
+            "edit",
+            "network",
+            "start"
+          ],
+          "requires": [
+            {
+              "program": "cargo",
+              "for": "building the plugin once",
+              "install": {
+                "fedora": "sudo dnf install cargo",
+                "debian": "sudo apt install cargo",
+                "arch": "sudo pacman -S rust",
+                "opensuse": "sudo zypper install cargo"
+              }
+            },
+            {
+              "program": "claude",
+              "for": "the chat, review and rewrite: Claude Code, installed and signed in by you in a terminal with your own Claude account or Anthropic API key (run claude, then /login)",
+              "install": {
+                "any": "npm install -g @anthropic-ai/claude-code"
+              }
+            }
+          ]
+        },
+        {
+          "commit": "7633a0bbf759b4437555847528402ee9c84ce3d3",
+          "tree-sha256": "f929de7c4e2562959435aec51f248fe1ba6d8c880783996b99c57c0326770a6f",
+          "version": "0.4.0",
+          "api": "tapi_1_3",
           "path": "plugins/builtin/claude-code",
           "permissions": [
             "edit",
@@ -697,6 +768,46 @@
             "debian": "sudo apt install octave",
             "arch": "sudo pacman -S octave",
             "opensuse": "sudo zypper install octave"
+          }
+        }
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode Agent",
+      "provider": "t-code",
+      "description": "Runs opencode, the open-source coding agent, in a panel on the right over the Agent Client Protocol: a conversation in Markdown, the mode (Build, Plan) and model picked from icons beside the box (OpenCode names them, so the list follows the providers you signed in to; its own free models need no sign-in), pictures and files attached (buttons, pasted or dropped), its plan, tool calls and diffs shown, permission questions as buttons, answers copied with one click; also the selection or file referenced in it. Sign in to other providers yourself, in a terminal (opencode auth login): t-code never sees your sign-in. Written in Rust, built once with cargo.",
+      "version": "0.1.0",
+      "api": "tapi_1_3",
+      "repository": "https://github.com/suacayipkisi/t-code",
+      "commit": "7633a0bbf759b4437555847528402ee9c84ce3d3",
+      "path": "plugins/builtin/opencode",
+      "tree-sha256": "9d38900393a5ee0f107ee2bc130b1a55963945ee1e888850862692962c39e9e2",
+      "permissions": [
+        "network",
+        "start"
+      ],
+      "categories": [
+        "ai",
+        "assistant"
+      ],
+      "requires": [
+        {
+          "program": "cargo",
+          "for": "building the plugin once",
+          "install": {
+            "fedora": "sudo dnf install cargo",
+            "debian": "sudo apt install cargo",
+            "arch": "sudo pacman -S rust",
+            "opensuse": "sudo zypper install cargo"
+          }
+        },
+        {
+          "program": "opencode",
+          "for": "the chat: OpenCode's command line, installed by you",
+          "install": {
+            "any": "curl -fsSL https://opencode.ai/install | bash"
           }
         }
       ],
