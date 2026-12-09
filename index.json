@@ -230,9 +230,9 @@
       "version": "0.1.0",
       "api": "tapi_1_3",
       "repository": "https://github.com/suacayipkisi/t-code",
-      "commit": "1caa39680f0a8fc0bf52fac865692dc1eae2be62",
+      "commit": "7b24784",
       "path": "plugins/builtin/coverage",
-      "tree-sha256": "9590284604816e1092dce6ed438be2b6186dd723c915c830adc9896e0b7a7c8d",
+      "tree-sha256": "f0f96898f8bdcc65ded2f3e573fa3154eec7ddf757551e2c466a66fc31ed34cd",
       "permissions": [],
       "categories": [
         "testing"
@@ -267,7 +267,85 @@
           "optional": true
         }
       ],
-      "reviewed": false
+      "reviewed": false,
+      "versions": [
+        {
+          "commit": "1caa39680f0a8fc0bf52fac865692dc1eae2be62",
+          "tree-sha256": "9590284604816e1092dce6ed438be2b6186dd723c915c830adc9896e0b7a7c8d",
+          "version": "0.1.0",
+          "api": "tapi_1_3",
+          "path": "plugins/builtin/coverage",
+          "permissions": [],
+          "requires": [
+            {
+              "program": "go",
+              "for": "building the plugin once",
+              "install": {
+                "fedora": "sudo dnf install golang",
+                "debian": "sudo apt install golang-go",
+                "arch": "sudo pacman -S go",
+                "opensuse": "sudo zypper install go"
+              }
+            },
+            {
+              "program": "gcov",
+              "for": "reading what the tests ran (comes with GCC)",
+              "install": {
+                "fedora": "sudo dnf install gcc",
+                "debian": "sudo apt install gcc",
+                "arch": "sudo pacman -S gcc",
+                "opensuse": "sudo zypper install gcc"
+              }
+            },
+            {
+              "program": [
+                "cmake",
+                "meson"
+              ],
+              "for": "building the project with coverage (a Makefile project builds itself, then Show Report)",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "commit": "7b24784",
+          "tree-sha256": "f0f96898f8bdcc65ded2f3e573fa3154eec7ddf757551e2c466a66fc31ed34cd",
+          "version": "0.1.0",
+          "api": "tapi_1_3",
+          "path": "plugins/builtin/coverage",
+          "permissions": [],
+          "requires": [
+            {
+              "program": "go",
+              "for": "building the plugin once",
+              "install": {
+                "fedora": "sudo dnf install golang",
+                "debian": "sudo apt install golang-go",
+                "arch": "sudo pacman -S go",
+                "opensuse": "sudo zypper install go"
+              }
+            },
+            {
+              "program": "gcov",
+              "for": "reading what the tests ran (comes with GCC)",
+              "install": {
+                "fedora": "sudo dnf install gcc",
+                "debian": "sudo apt install gcc",
+                "arch": "sudo pacman -S gcc",
+                "opensuse": "sudo zypper install gcc"
+              }
+            },
+            {
+              "program": [
+                "cmake",
+                "meson"
+              ],
+              "for": "building the project with coverage (a Makefile project builds itself, then Show Report)",
+              "optional": true
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "forge-link",
