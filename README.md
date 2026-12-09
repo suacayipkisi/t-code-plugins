@@ -82,6 +82,28 @@ A plugin update may need a newer plugin API (`"api": "tapi_1_1"`): an older t-co
 
 Updating is the same with a new `commit` and `tree-sha256`. A new commit always starts unreviewed.
 
+### t-code's own plugins in one step
+
+For the plugins in t-code's repository (`plugins/builtin/<id>`), a maintainer runs `tools/publish.sh`
+from this checkout once the t-code commit is pushed. It needs the t-code checkout as this folder's
+parent (or `--tcode <path>`) and the signing key at `~/.config/t-code-registry/signing-key` (or
+`--key <file>`).
+
+```sh
+tools/publish.sh                          # every built-in plugin changed since its entry's newest commit
+tools/publish.sh coverage java            # only these
+tools/publish.sh newplugin --category ai  # a new plugin: it needs at least one category
+tools/publish.sh --dry-run                # write and check the entries, commit nothing
+tools/publish.sh --commit <sha>           # another pushed commit than origin/main
+```
+
+It fetches t-code, takes `origin/main` (refusing a commit that is not pushed), finds the changed
+plugins, runs `new_entry.py`, `build_index.py`, `check.py` and `sign_index.py`, shows the changes and
+asks before it commits and pushes. Built-in plugins with no entry yet are only listed: name one to add
+it. It never touches an entry from another repository, never moves an entry back to an older commit,
+and refuses to start while this checkout has uncommitted changes. After `--dry-run`, undo with
+`git checkout -- index.json index.json.sig plugins && git clean -f plugins`.
+
 ## What CI checks
 
 `tools/check.py`, on every pull request:
